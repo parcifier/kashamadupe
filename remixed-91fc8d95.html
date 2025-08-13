@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Video Storyboard - Production Document</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.4;
+            font-size: 14px;
+        }
+
+        .document {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-bottom: 3px solid #2c3e50;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        /* Project Info Grid */
+        .project-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .project-info div {
+            font-size: 0.9rem;
+        }
+
+        .project-info strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        /* Technical Specs */
+        .tech-specs {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-specs h3 {
+            color: #2c3e50;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .specs-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        /* Section Headers */
+        .section-title {
+            background: #2c3e50;
+            color: white;
+            padding: 10px 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin: 25px 0 15px 0;
+            border-radius: 4px;
+        }
+
+        /* Shot Cards */
+        .shot {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .shot-header {
+            background: #34495e;
+            color: white;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .shot-number {
+            background: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .shot-content {
+            padding: 12px;
+        }
+
+        .visual-desc {
+            background: #f8f9fa;
+            border: 2px dashed #bdc3c7;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 2rem;
+            border-radius: 4px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lyrics {
+            background: #e8f5e8;
+            padding: 6px 10px;
+            border-left: 4px solid #27ae60;
+            font-style: italic;
+            color: #2d5a2d;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+        }
+
+        .description {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .tech-note {
+            padding: 6px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            border-left: 3px solid;
+        }
+
+        .camera { background: #e3f2fd; border-left-color: #2196f3; color: #1565c0; }
+        .lighting { background: #fff3e0; border-left-color: #ff9800; color: #e65100; }
+        .audio { background: #f3e5f5; border-left-color: #9c27b0; color: #6a1b9a; }
+
+        /* Equipment List */
+        .equipment {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .equipment h3 {
+            color: #2c3e50;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 5px;
+            font-size: 0.8rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            color: #2c3e50;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Print Styles */
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+
+            body {
+                font-size: 12px;
+                background: white !important;
+            }
+
+            .document {
+                max-width: none;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .shot {
+                page-break-inside: avoid;
+                break-inside: avoid;
+                margin-bottom: 10px;
+            }
+
+            .section-title {
+                page-break-after: avoid;
+                break-after: avoid;
+                margin: 15px 0 10px 0;
+            }
+
+            .visual-desc {
+                height: 80px;
+                font-size: 1.8rem;
+                padding: 15px;
+            }
+
+            .shot-content {
+                padding: 8px;
+            }
+        }
+
+        /* Visual Scene Types */
+        .mirror { background: linear-gradient(45deg, #ecf0f1, #bdc3c7); }
+        .speed { background: linear-gradient(45deg, #e74c3c, #3498db); }
+        .dark { background: linear-gradient(45deg, #2c3e50, #34495e); }
+        .light { background: linear-gradient(45deg, #f39c12, #f1c40f); }
+        .fog { background: linear-gradient(45deg, #95a5a6, #bdc3c7); }
+        .death { background: linear-gradient(45deg, #2c3e50, #000000); }
+    </style>
+</head>
+<body>
+    <div class="document">
+        <!-- Header -->
+        <div class="header">
+            <h1>Music Video Storyboard</h1>
+            <div class="subtitle">Dark Studio Concept - Production Document</div>
+        </div>
+
+        <!-- Project Information -->
+        <div class="project-info">
+            <div><strong>Project:</strong> Untitled Music Video</div>
+            <div><strong>Director:</strong> [Director Name]</div>
+            <div><strong>Concept:</strong> Dark Studio/Symbolic Journey</div>
+            <div><strong>Duration:</strong> ~3:30 minutes</div>
+            <div><strong>Location:</strong> Studio Environment</div>
+            <div><strong>Date:</strong> [Production Date]</div>
+        </div>
+
+        <!-- Technical Specifications -->
+        <div class="tech-specs">
+            <h3>Technical Specifications</h3>
+            <div class="specs-list">
+                <div><strong>Format:</strong> 4K (3840x2160)</div>
+                <div><strong>Frame Rate:</strong> 24fps / 120fps</div>
+                <div><strong>Aspect Ratio:</strong> 16:9</div>
+                <div><strong>Color Space:</strong> Rec. 709</div>
+                <div><strong>Codec:</strong> ProRes 422 HQ</div>
+                <div><strong>Audio:</strong> 48kHz/24-bit</div>
+            </div>
+        </div>
+
+        <!-- Equipment List -->
+        <div class="equipment">
+            <h3>Required Equipment</h3>
+            <div class="equipment-grid">
+                <div>• Professional Cinema Camera</div>
+                <div>• Fog/Haze Machine</div>
+                <div>• LED Panel Lights</div>
+                <div>• Projector for Road Effects</div>
+                <div>• Large Glass/Mirror Panel</div>
+                <div>• Motorized Dolly/Slider</div>
+                <div>• Studio Lighting Kit</div>
+                <div>• Practical Props (Chains, Spheres)</div>
+            </div>
+        </div>
+
+        <!-- VERSE 1 -->
+        <div class="section-title">Verse 1 (0:00 - 0:45)</div>
+        <div class="timeline">
+            <span><strong>Shots:</strong> 1-4</span>
+            <span><strong>Theme:</strong> Past vs Present</span>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>Mirror Confrontation</div>
+                <div class="shot-number">SHOT 1</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc mirror">👤 ↔️ 👤</div>
+                <div class="lyrics">"Amoye investment ti o jere / Amoye fasting to shen lere"</div>
+                <div class="description">Present-day artist faces younger version through glass panel. Mirror movements symbolize internal dialogue.</div>
+                <div class="tech-note camera">📹 WIDE SHOT: Locked camera. Glass angled 15° to avoid reflections.</div>
+                <div class="tech-note lighting">💡 Single overhead spotlight (2K tungsten). Soft fill from left. Haze at 15%.</div>
+            </div>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>Hand Connection</div>
+                <div class="shot-number">SHOT 2</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc mirror">🤚 💧 🤚</div>
+                <div class="lyrics">"Amoye fasting to shen lere / Amoye prophets tonipe"</div>
+                <div class="description">Hands touch glass barrier. Water droplets (glycerin) run down like tears.</div>
+                <div class="tech-note camera">📹 MEDIUM CLOSE-UP: 85mm lens, f/2.8. Focus pull from glass to hands.</div>
+                <div class="tech-note lighting">💡 Soft key from above. Practical glycerin spray for droplets.</div>
+            </div>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>Acceleration Moment</div>
+                <div class="shot-number">SHOT 3</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc speed">🦶 ⚡ 🚗</div>
+                <div class="lyrics">"Mi o shomo lason / I'm bout to journey on a speed lane"</div>
+                <div class="description">Aggressive foot slam on mock accelerator. Lighting shifts to red/blue split.</div>
+                <div class="tech-note camera">📹 EXTREME LOW ANGLE: 24mm lens, 6" from floor. 60fps capture.</div>
+                <div class="tech-note lighting">💡 Red gel right, blue gel left. Hard shadows, no fill.</div>
+            </div>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>Road Projection</div>
+                <div class="shot-number">SHOT 4</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc speed">👁️ 🛣️ ⚡</div>
+                <div class="lyrics">"Fese mo turtle / Jenrire"</div>
+                <div class="description">Moving road footage projected on face. Eyes focused forward.</div>
+                <div class="tech-note camera">📹 SLOW DOLLY IN: Medium to extreme close-up on eyes over 8 seconds.</div>
+                <div class="tech-note lighting">💡 Projector with road loop. Minimal practicals for projection.</div>
+                <div class="tech-note audio">🔊 Beat drop syncs with dolly movement start.</div>
+            </div>
+        </div>
+
+        <!-- HOOK -->
+        <div class="section-title">Hook (0:45 - 1:15)</div>
+        <div class="timeline">
+            <span><strong>Shots:</strong> 5-6</span>
+            <span><strong>Theme:</strong> Internal Struggle</span>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>Dead Inside Stare</div>
+                <div class="shot-number">SHOT 5</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc dark">👁️ 🌫️</div>
+                <div class="lyrics">"They say I'm dead inside / They don't know all the sacrifice"</div>
+                <div class="description">Isolated with ground fog. Direct, unblinking stare conveying emptiness.</div>
+                <div class="tech-note camera">📹 STATIC MEDIUM: 50mm lens, eye level. Direct eye contact maintained.</div>
+                <div class="tech-note lighting">💡 Single top light (hard). Heavy face shadows. Floor fog machine.</div>
+            </div>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>Pain Montage</div>
+                <div class="shot-number">SHOT 6</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc light">👊 💥 💧 🕯️</div>
+                <div class="lyrics">"All the pain and tears we cried / Mistakes we no fit rectify"</div>
+                <div class="description">Quick cuts: Hand punching sugar glass, silver tear, candle extinguishing.</div>
+                <div class="tech-note camera">📹 FLASH CUTS: A) 120fps punch B) Macro 100mm tear C) 60fps candle</div>
+                <div class="tech-note lighting">💡 Different lighting each cut: harsh white, soft silver, warm flame.</div>
+                <div class="tech-note audio">🔊 Visual cuts sync to percussion hits.</div>
+            </div>
+        </div>
+
+        <!-- CHORUS -->
+        <div class="section-title">Chorus (1:15 - 2:00)</div>
+        <div class="timeline">
+            <span><strong>Shots:</strong> 7-8</span>
+            <span><strong>Theme:</strong> Liberation & Community</span>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>Breaking Chains</div>
+                <div class="shot-number">SHOT 7</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc light">🙏 ⛓️ 💫</div>
+                <div class="lyrics">"Kashama dupe / Omolope shin mule"</div>
+                <div class="description">Hands raised in praise. Practical chains fall from wrists in slow motion.</div>
+                <div class="tech-note camera">📹 LOW ANGLE MEDIUM: Looking up at hands. 120fps chain fall.</div>
+                <div class="tech-note lighting">💡 Single beam from above (575W HMI). Everything else dark.</div>
+            </div>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>Silent Congregation</div>
+                <div class="shot-number">SHOT 8</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc fog">🧎‍♂️ 👥 👁️ 🤲</div>
+                <div class="lyrics">"Omolope shin duro / Omolope shin gbowo"</div>
+                <div class="description">Artist kneeling, surrounded by silhouetted figures in heavy fog. Insert shots of eyes and hands.</div>
+                <div class="tech-note camera">📹 HIGH ANGLE WIDE + INSERTS: Overhead plus quick cuts to eyes/hands.</div>
+                <div class="tech-note lighting">💡 Key on artist only. Silhouettes backlit. Heavy haze.</div>
+            </div>
+        </div>
+
+        <!-- VERSE 2 -->
+        <div class="section-title">Verse 2 (2:00 - 2:45)</div>
+        <div class="timeline">
+            <span><strong>Shots:</strong> 9-12</span>
+            <span><strong>Theme:</strong> Mortality & Legacy</span>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>Swinging Spheres</div>
+                <div class="shot-number">SHOT 9</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc dark">⚫ ⚫ 📐</div>
+                <div class="lyrics">"Still handing like balls in a scrotum"</div>
+                <div class="description">Heavy metal spheres on chains, swaying in hypnotic pendulum motion.</div>
+                <div class="tech-note camera">📹 STATIC MEDIUM: Let physics create movement. No camera motion.</div>
+                <div class="tech-note lighting">💡 Single hard light from above. Dramatic shadows, rest in darkness.</div>
+            </div>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>Temperature Extremes</div>
+                <div class="shot-number">SHOT 10</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc speed">🥵 ❄️ 💨</div>
+                <div class="lyrics">"It's either cold or hot, never lukewarm"</div>
+                <div class="description">Split: Artist sweating with steam, then cold with visible breath.</div>
+                <div class="tech-note camera">📹 TIGHT CLOSE-UP: A) Steam rising B) Cut to breath vapor</div>
+                <div class="tech-note lighting">💡 A) Hot tungsten + steam B) Cold blue LED + breath spray</div>
+            </div>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>Death's Entrance</div>
+                <div class="shot-number">SHOT 11</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc death">🚶‍♂️ 🌫️ 💀</div>
+                <div class="lyrics">"I know my days are numbered"</div>
+                <div class="description">Death figure emerges from blue fog. Artist walks toward the mysterious figure.</div>
+                <div class="tech-note camera">📹 OVER-SHOULDER TRACKING: Follow behind artist. Death's face obscured.</div>
+                <div class="tech-note lighting">💡 Blue fog fill (LED panels). Death rim-lit only, face in shadow.</div>
+            </div>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>Ladder of Hope</div>
+                <div class="shot-number">SHOT 12</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc dark">🪜 ✋ 📏</div>
+                <div class="lyrics">"Make ways and keep up ladder / For my people whey go come after"</div>
+                <div class="description">Rope ladder doesn't reach ground. Close-up of hand gripping tightly.</div>
+                <div class="tech-note camera">📹 EXTREME CLOSE-UP: Focus on hand grip. Show gap between ladder and floor.</div>
+                <div class="tech-note lighting">💡 Hard side light on hand and rope texture. Gap visible in background.</div>
+            </div>
+        </div>
+
+        <!-- OUTRO -->
+        <div class="section-title">Final Hook / Outro (2:45 - 3:30)</div>
+        <div class="timeline">
+            <span><strong>Shots:</strong> 13-14</span>
+            <span><strong>Theme:</strong> Transcendence</span>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>The Offering</div>
+                <div class="shot-number">SHOT 13</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc dark">👤 🤝 💀 ✨</div>
+                <div class="lyrics">"They say I'm dead inside..." (repeated)</div>
+                <div class="description">Face-to-face with Death. Artist offers glowing orb as gesture of peace.</div>
+                <div class="tech-note camera">📹 MEDIUM TWO-SHOT: Both figures in frame. Focus on exchange moment.</div>
+                <div class="tech-note lighting">💡 Soft key on both faces. LED orb provides practical source.</div>
+            </div>
+        </div>
+
+        <div class="shot">
+            <div class="shot-header">
+                <div>The Light Portal</div>
+                <div class="shot-number">SHOT 14</div>
+            </div>
+            <div class="shot-content">
+                <div class="visual-desc light">🚪 💡 🚶‍♂️ ⚫</div>
+                <div class="lyrics">Music fades to silence...</div>
+                <div class="description">Death reveals blinding doorway. Artist steps through into brilliant white light, symbolizing transcendence and rebirth.</div>
+                <div class="tech-note camera">📹 WIDE SHOT: Artist silhouetted against bright portal. Slow approach.</div>
+                <div class="tech-note lighting">💡 Massive light source behind doorway. Artist in silhouette.</div>
+                <div class="tech-note audio">🔊 Audio fades to silence as artist enters light.</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="margin-top: 30px; padding-top: 15px; border-top: 2px solid #ecf0f1; text-align: center; color: #7f8c8d; font-size: 0.8rem;">
+            <p><strong>Production Notes:</strong> This storyboard represents a complete narrative arc from struggle through transcendence. All studio-based shots allow for controlled lighting and precise symbolic imagery. Estimated shoot time: 2 days with proper pre-production.</p>
+        </div>
+    </div>
+</body>
+</html>
